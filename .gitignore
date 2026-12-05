@@ -1,0 +1,12 @@
+*.exe
+*.out
+p
+
+*.o
+*.obj
+
+*.pdb
+*.ilk
+
+.vscode/
+.vs/
