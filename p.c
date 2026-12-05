@@ -5,20 +5,22 @@
 #define DEFLUAT_BASE 16
 
 typedef struct {
-	int base_size;
 	size_t size;
-	int nsize;
 	char* data;
-	char Meta_data[512];
 	bool falshst;
+	char Meta_data[512];
+	char name[48];
+	int base_size;
+	int nsize;
 } Page;
 
-int page_init(Page* p, int bsize, int nsize, char mda[]) {
+int page_init(Page* p, int bsize, int nsize, char mda[], char pame[]) {
 	p->base_size = bsize;
 	p->nsize = nsize;
 	size_t byte = (size_t)bsize * (size_t)nsize * (size_t)sizeof(char);
 	p->size = byte;
 	p->data = malloc(byte);
+	strcpy(p->name, pame);
 	
 	if (p->data==NULL) {
 		fprintf(stderr, "\033[1;31mErr: Allocation failed\n\033[0m");
@@ -38,7 +40,26 @@ int page_init(Page* p, int bsize, int nsize, char mda[]) {
 	return 0;
 }
 
+int page_check(const Page* p) {
+	if (p == NULL || p->data == NULL) {
+        fprintf(stderr, "\033[1;31mErr: Page or Data is NULL\n\033[0m");
+        return 1;
+    }
+	if (strnlen(p->data, p->size) == (size_t)p->size) {
+        fprintf(stderr, "\033[1;31mErr: Page_DATA area broken (no '\\0' terminator found)\n\033[0m");
+        return 1;
+    }
+	if (p->Meta_data[0] == '\0') {
+		fprintf(stdout, 
+			"\033[1;95mWarning: Page : '%s' have empty Meta_data\n\033[0m",
+			p->name
+		);
+	}
+	return 0;
+}
+
 void page_write_data(Page* p, char wpd[], char* mode) {
+	page_check(p);
 	if (strlen(wpd) + 1 > p->size) {
 		fprintf(stderr, "\033[1;31mErr: Size overflow (please keep Data size under %lld)\n\033[0m", p->size);
     	return;
@@ -89,21 +110,36 @@ void page_write_data(Page* p, char wpd[], char* mode) {
 	}
 }
 
+void page_read_data(const Page* p, char outc[], size_t outsize, char* mode) {
+	page_check(p);
+	if (strcmp(mode, "r_d") == 0) {
+		if (strlen(p->data) + 1 > outsize) {
+			fprintf(stderr, "\033[1;31mErr: The receiving array is too small: %lld\n\033[0m", outsize);
+			return;
+		}
+		strcpy(outc, p->data);
+	} else if (strcmp(mode, "r_d") == 0) {
+		if (strlen(p->data) >= outsize) {
+			fprintf(stderr, "\033[1;31mErr: The receiving array is too small: %lld\n\033[0m", outsize);
+			return;
+		}
+		strcpy(outc, p->Meta_data);
+	} else {
+		fprintf(stderr, "\033[1;31mErr: Unknown Order: %s\n\033[0m", mode);
+		return;
+	}
+}
+
 int main () {
 	Page p3;
-    page_init(&p3, DEFLUAT_BASE, 4, "t3");
-	printf("%lld\n", p3.size);
+    page_init(&p3, DEFLUAT_BASE, 4, "t3", "p3");
 	char fill[100];
 	memset(fill, 'A', 63);
 	fill[64] = '\0';
     page_write_data(&p3, fill, "w_cov");
-    printf("Before overflow: len=%zu\n", strlen(p3.data));
-
-    page_write_data(&p3, "BC", "w_add"); 
-    
-    printf("After overflow:  len=%zu\n", strlen(p3.data));
-    printf("Data: [%s]\n", p3.data);
-
+    char outs[60];
+	page_read_data(&p3, outs, 60, "r_d");
+	printf("The data that was read= [%s]", outs);
     free(p3.data);
     return 0;
 }
