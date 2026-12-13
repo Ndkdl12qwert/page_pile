@@ -110,7 +110,7 @@ void page_read_data(const Page* p, char outc[], size_t outsize, const char* mode
 			return;
 		}
 		strcpy(outc, p->data);
-	} else if (strcmp(mode, "r_d") == 0) {
+	} else if (strcmp(mode, "r_md") == 0) {
 		if (strlen(p->data) >= outsize) {
 			fprintf(stderr, "\033[1;31mErr: The receiving array is too small: %lld\n\033[0m", outsize);
 			return;
@@ -139,6 +139,7 @@ int pile_init(Pile* pile, const char* name) {
 
 void page_in_pile(Pile* pile, Page* p) {
     page_check(p);
+	check_pile_dd(pile);
     
     if (pile == NULL || pile->count >= MAX_PILE) {
         fprintf(stderr, "\033[1;31mErr: Pile is full!\n\033[0m");
@@ -158,6 +159,7 @@ void page_in_pile(Pile* pile, Page* p) {
 void page_pop_pile(Pile* pile, Page* p) {
     if (pile == NULL || p == NULL) return;
     page_check(p);
+	check_pile_dd(pile);
 
     if (pile->count == 0) {
         fprintf(stderr, "\033[1;31mErr: Pile is empty!\n\033[0m");
@@ -192,4 +194,35 @@ void page_pop_pile(Pile* pile, Page* p) {
 
     printf("\033[1;32mSuccess: Page '%s' (ID:%d) popped from Pile '%s'\n\033[0m", 
            p->name, p->pid, pile->name);
+}
+
+void page_destroy(Page* p) {
+	if (p == NULL) {
+        return;
+    }
+    if (p->data == NULL) {
+        return; 
+    }
+
+	free(p->data);
+    p->data = NULL;
+    p->size = 0;
+    
+    memset(p->Meta_data, 0, sizeof(p->Meta_data));
+    p->flashpi = false;
+
+    printf("\033[1;32mSuccess: Page '%s' (ID:%d) destroyed.\n\033[0m", p->name, p->pid);
+}
+
+void pile_destroy(Pile* pile) {
+    if (pile == NULL) return;
+
+    pile->count = 0;
+
+    memset(pile->idx_id, 0, sizeof(pile->idx_id));
+
+    strncpy(pile->name, "Destroyed", sizeof(pile->name) - 1);
+    pile->name[sizeof(pile->name) - 1] = '\0';
+    
+    printf("\033[1;32mSuccess: Pile destroyed.\n\033[0m");
 }
