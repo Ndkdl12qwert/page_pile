@@ -50,6 +50,18 @@ int page_check(const Page* p) {
 	return 0;
 }
 
+int check_pile_dd(const Pile* pile) {
+    if (pile == NULL) {
+        return 1; 
+    }
+
+    if (strcmp(pile->name, "Destroyed") == 0) {
+        return 1;
+    }
+
+    return 0;
+}
+
 void page_write_data(Page* p, const char* wpd, const char* mode) {
 	page_check(p);
 	if (strlen(wpd) + 1 > p->size) {

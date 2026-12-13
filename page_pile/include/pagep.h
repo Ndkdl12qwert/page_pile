@@ -31,12 +31,14 @@ extern "C" {
 
 int page_init(Page* p, int bsize, int nsize, int id, const char* mda, const char* pame);
 int page_check(const Page* p);
+int check_pile_dd(const Pile* pile);
 void page_write_data(Page* p, const char* wpd, const char* mode);
 void page_read_data(const Page* p, char outc[], size_t outsize, const char* mode);
 int pile_init(Pile* pile, const char* name);
 void page_in_pile(Pile* pile, Page* p);
 void page_pop_pile(Pile* pile, Page* p);
-
+void page_destroy(Page* p);
+void pile_destroy(Pile* pile);
 #ifdef __cplusplus
 }
 #endif
