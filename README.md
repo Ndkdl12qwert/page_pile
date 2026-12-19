@@ -1,5 +1,7 @@
 # PAGE_PILE
 
+**English** | [简体中文](README-zh_CN.md)
+
 A micro Page/Pile data model written in C, inspired by a stack of papers on a desk.
 
 ## Concept
