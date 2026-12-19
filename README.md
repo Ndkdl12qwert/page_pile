@@ -82,6 +82,3 @@ page_pile/
 - Pile names must be unique.
 - `ipile` is a logical name, not a pointer, so it can be persisted to `.page` files later.
 - `pid` is the page ID inside its pile.
-```
-
-你可以把之前的**手绘结构图**和 **benchmark 数据**放进 README 的 `Design` / `Benchmark` 小节。提交前确认 `.gitignore` 已经挡掉 `testr.exe`、`error_test`、`build/`。
