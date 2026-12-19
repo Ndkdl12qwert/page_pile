@@ -34,3 +34,55 @@ void page_pop_pile(Pile* pile, Page* p);
 void page_pop_pile_by_page(Page* p);
 Pile* find_pile_by_name(const char* name);
 void pile_destroy(Pile* pile);
+```
+
+## 构建
+
+```bash
+gcc --std=c23 -Wall -Wextra -Werror -I page_pile/include \
+    t.c page_pile/src/pagep.c -o testr
+./testr
+```
+
+## 示例
+
+```c
+Page p;
+Pile pile;
+
+page_init(&p, 16, 4, 7, "MetaOK", "Page-OK");
+pile_init(&pile, "PileOK");
+
+page_in_pile(&pile, &p);
+printf("ipile=%s pid=%d count=%zu\n", p.ipile, p.pid, pile.count);
+
+page_pop_pile_by_page(&p);
+printf("after pop: ipile='%s' flashpi=%d count=%zu\n",
+       p.ipile, p.flashpi, pile.count);
+
+pile_destroy(&pile);
+page_destroy(&p);
+```
+
+## 目录结构
+
+```text
+page_pile/
+├── include/
+│   └── pagep.h
+├── src/
+│   └── pagep.c
+├── README.md
+├── README-zh_CN.md
+├── LICENSE
+└── .gitignore
+```
+
+## 说明
+
+- `g_pile_table` 是 `pagep.c` 内部私有实现，不暴露在头文件里。
+- 堆名必须唯一。
+- `ipile` 是逻辑名称，不是指针，因此以后可以原样写入 `.page` 文件。
+- `pid` 是这张纸在所属堆内部的编号。
+- 目前尚未实现 `.page` 落盘，计划后续加入。
+```
