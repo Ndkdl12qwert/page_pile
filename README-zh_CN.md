@@ -1,5 +1,7 @@
 # PAGE_PILE
 
+[English](README.md) | **简体中文**
+
 一个用 C 语言手写的微型 Page/Pile 数据模型，灵感来源于桌上的纸堆。
 
 ## 核心概念
