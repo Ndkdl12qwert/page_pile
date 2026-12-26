@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.15)
+project(Page_Pile VERSION 1.0.0 LANGUAGES C)
+
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+add_compile_options(-Wall -Wextra)
+
+add_library(Page_Pile SHARED src/pagep.c)
+
+target_include_directories(Page_Pile PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_BINARY_DIR}
+)
+
+include(GenerateExportHeader)
+generate_export_header(Page_Pile BASE_NAME PP)
+
+target_compile_definitions(Page_Pile PRIVATE PAGE_PILE_EXPORTS)
+
+add_executable(test_page ../t.c)
+target_link_libraries(test_page PRIVATE Page_Pile)
