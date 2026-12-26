@@ -69,7 +69,6 @@ page_destroy(&p);
 
 ```bash
 cmake -B build
-or
 cmake --build build
 ```
 
