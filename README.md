@@ -65,6 +65,14 @@ pile_destroy(&pile);
 page_destroy(&p);
 ```
 
+## Build
+
+```bash
+cmake -B build
+or
+cmake --build build
+```
+
 ## Layout
 
 ```text
