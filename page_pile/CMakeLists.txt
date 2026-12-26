@@ -5,7 +5,7 @@ set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 add_compile_options(-Wall -Wextra)
 
-add_library(Page_Pile SHARED page_pile/src/pagep.c)
+add_library(Page_Pile SHARED src/pagep.c)
 
 target_include_directories(Page_Pile PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/page_pile/include
